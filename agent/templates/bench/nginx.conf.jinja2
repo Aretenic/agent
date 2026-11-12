@@ -133,6 +133,12 @@ server {
 		try_files /nonexistent @webserver;
 	}
 
+	# Aretenic: a hand-built web book (Klisia 052 §4) routes itself at /read/<slug>/#/..., and the
+	# trailing-slash rewrite in location / sends that back to /read/<slug>, which loops.
+	location ^~ /read/ {
+		try_files /nonexistent @webserver;
+	}
+
 	location / {
 
 		rewrite ^(.+)/$ https://$host$1 permanent;
@@ -309,6 +315,12 @@ server {
 	# below send /scorm/<pkg>/index.html back to the launcher. ^~ beats them; /nonexistent, not $uri,
 	# so a public/scorm/ tree on disk cannot bypass the package inventory.
 	location ^~ /scorm/ {
+		try_files /nonexistent @webserver;
+	}
+
+	# Aretenic: a hand-built web book (Klisia 052 §4) routes itself at /read/<slug>/#/..., and the
+	# trailing-slash rewrite in location / sends that back to /read/<slug>, which loops.
+	location ^~ /read/ {
 		try_files /nonexistent @webserver;
 	}
 
